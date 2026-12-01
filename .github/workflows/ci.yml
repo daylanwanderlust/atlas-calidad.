@@ -15,7 +15,7 @@ jobs:
     name: 1a · Secretos (Gitleaks)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Descargar Gitleaks
@@ -28,7 +28,7 @@ jobs:
     name: 1b · Dockerfiles (Hadolint)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Revisar Dockerfile del backend
         uses: hadolint/hadolint-action@v3.1.0
         with:
@@ -43,7 +43,7 @@ jobs:
     needs: [secretos, dockerfiles]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -87,7 +87,7 @@ jobs:
     needs: [pruebas-codigo]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Construir y encender Atlas completo con Docker
         run: docker compose up -d --build --wait
@@ -160,7 +160,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Preparar nombre del dueño en minúsculas
         run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
